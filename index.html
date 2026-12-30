@@ -4,7 +4,60 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Bridge - Projet E-Learning</title>
-    <style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@600..800&family=Instrument+Sans:wght@400..700&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230d3b2e'/%3E%3Cpath d='M8 44V20h7l7 12 7-12h7v24' fill='none' stroke='%23eef2ea' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M40 20h18M49 20v24' fill='none' stroke='%23e0b04a' stroke-width='5'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0d3b2e">
+<style>
+/* ===== Design system "the board" — tokens shared with montassartayachi.me ===== */
+:root {
+  --mask: #0d3b2e; --mask-deep: #0a2f25; --mask-raised: #114636;
+  --trace: #2f6b55; --silk: #eef2ea; --silk-dim: #a7c0b3;
+  --pad: #e0b04a; --pad-soft: #f0cf86; --fault: #f2a08e; --on-pad: #0a2f25;
+  --display: "Big Shoulders", "Arial Narrow", sans-serif;
+  --sans: "Instrument Sans", system-ui, sans-serif;
+  --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+  color-scheme: dark;
+}
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background-color: var(--mask);
+  background-image: radial-gradient(circle at 1px 1px, color-mix(in oklab, var(--trace) 55%, transparent) 1px, transparent 0);
+  background-size: 24px 24px;
+  color: var(--silk); font-family: var(--sans);
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1; letter-spacing: -0.01em; text-wrap: balance; }
+h1 { font-size: clamp(2.75rem, 7vw, 5rem); font-weight: 800; line-height: .92; }
+h2 { font-size: clamp(2rem, 4vw, 2.75rem); }
+h3 { font-size: 1.5rem; }
+p { text-wrap: pretty; }
+img, svg, video { max-width: 100%; }
+pre { max-width: 100%; overflow-x: auto; }
+button, input, select, textarea { font-family: inherit; }
+input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea { background: var(--mask); color: var(--silk); border: 1px solid var(--trace); border-radius: .25rem; }
+@media (max-width: 640px) { table { display: block; max-width: 100%; overflow-x: auto; } code { overflow-wrap: anywhere; } pre code { overflow-wrap: normal; } }
+::selection { background: var(--pad); color: var(--on-pad); }
+:focus-visible { outline: 2px solid var(--pad); outline-offset: 3px; border-radius: 2px; }
+.board-bar { border-bottom: 1px solid color-mix(in oklab, var(--trace) 60%, transparent); background: var(--mask); width: 100%; }
+.board-bar > div, .board-foot > div { box-sizing: border-box; width: 100%; max-width: 76rem; margin: 0 auto; padding: 0 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: .5rem 1.5rem; flex-wrap: wrap; }
+.board-bar > div { min-height: 4rem; }
+.board-bar .board-name { font: 700 1.5rem/1 var(--display); letter-spacing: -0.025em; color: var(--silk); text-decoration: none; }
+.board-bar .board-name:hover { color: var(--pad); }
+.board-foot { border-top: 1px solid color-mix(in oklab, var(--trace) 60%, transparent); background: var(--mask-deep); width: 100%; position: relative; z-index: 1; text-align: left; }
+.board-foot > div { padding-block: 2rem; font: 400 .875rem/1.6 var(--sans); color: var(--silk-dim); }
+.board-foot a { display: inline-block; padding: .5rem 0; margin-left: 1.5rem; color: var(--silk); text-decoration: underline; text-decoration-color: var(--trace); text-decoration-thickness: 1px; text-underline-offset: .25em; }
+.board-foot a:first-child { margin-left: 0; }
+.board-foot a:hover { color: var(--pad); text-decoration-color: var(--pad); }
+@media (min-width: 768px) { .board-bar > div, .board-foot > div { padding-inline: 2.5rem; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+@media print {
+  :root { --mask: #fff; --mask-deep: #fff; --mask-raised: #f3f5f2; --trace: #9db3a9; --silk: #14211c; --silk-dim: #41534b; --pad: #7a5a12; --pad-soft: #7a5a12; --fault: #a03a24; --on-pad: #fff; color-scheme: light; }
+  body { background-image: none; }
+  .board-bar, .board-foot { display: none; }
+}
+/* ===== Page styles ===== */
         * {
             margin: 0;
             padding: 0;
@@ -12,10 +65,9 @@
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: var(--sans);
             line-height: 1.6;
-            color: #333;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: var(--silk);
             min-height: 100vh;
         }
 
@@ -36,24 +88,24 @@
 
         .lang-btn {
             padding: 8px 16px;
-            border: 2px solid #fff;
-            background: rgba(255, 255, 255, 0.1);
-            color: white;
+            border: 2px solid var(--trace);
+            background: color-mix(in oklab, var(--trace) 22%, transparent);
+            color: var(--silk);
             cursor: pointer;
-            border-radius: 25px;
+            border-radius: .25rem;
             transition: all 0.3s ease;
-            backdrop-filter: blur(10px);
+            backdrop-filter: none;
             font-weight: 500;
         }
 
         .lang-btn:hover {
-            background: rgba(255, 255, 255, 0.2);
+            background: color-mix(in oklab, var(--trace) 22%, transparent);
             transform: translateY(-2px);
         }
 
         .lang-btn.active {
-            background: rgba(255, 255, 255, 0.9);
-            color: #667eea;
+            background: var(--mask-deep);
+            color: var(--pad);
         }
 
         .hero-section {
@@ -65,26 +117,26 @@
         .hero-title {
             font-size: 3.5rem;
             font-weight: 700;
-            color: white;
+            color: var(--silk);
             margin-bottom: 1rem;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            text-shadow: none;
             animation: fadeInUp 1s ease-out;
         }
 
         .hero-subtitle {
             font-size: 1.3rem;
-            color: rgba(255, 255, 255, 0.9);
+            color: var(--silk);
             margin-bottom: 2rem;
             animation: fadeInUp 1s ease-out 0.2s both;
         }
 
         .project-card {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(20px);
-            border-radius: 20px;
+            background: var(--mask-deep);
+            backdrop-filter: none;
+            border-radius: .25rem;
             padding: 3rem;
             margin-bottom: 2rem;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            box-shadow: none;
             animation: fadeInUp 1s ease-out 0.4s both;
             transition: transform 0.3s ease;
         }
@@ -95,7 +147,7 @@
 
         .section-title {
             font-size: 2.2rem;
-            color: #667eea;
+            color: var(--silk);
             margin-bottom: 1.5rem;
             position: relative;
             padding-bottom: 0.5rem;
@@ -108,7 +160,7 @@
             left: 0;
             width: 60px;
             height: 3px;
-            background: linear-gradient(90deg, #667eea, #764ba2);
+            background: var(--pad);
             border-radius: 2px;
         }
 
@@ -116,7 +168,7 @@
             font-size: 1.1rem;
             line-height: 1.8;
             margin-bottom: 2rem;
-            color: #555;
+            color: var(--silk-dim);
         }
 
         .tech-stack {
@@ -127,13 +179,13 @@
         }
 
         .tech-tag {
-            background: linear-gradient(45deg, #667eea, #764ba2);
-            color: white;
+            background: transparent;
+            color: var(--silk-dim);
             padding: 8px 16px;
-            border-radius: 20px;
+            border-radius: .25rem;
             font-size: 0.9rem;
             font-weight: 500;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            box-shadow: none; border: 1px solid var(--trace);
         }
 
         .image-container {
@@ -141,14 +193,14 @@
             text-align: center;
             position: relative;
             overflow: hidden;
-            border-radius: 15px;
-            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            border-radius: .25rem;
+            box-shadow: none;
         }
 
         .project-image {
             width: 100%;
             height: auto;
-            border-radius: 15px;
+            border-radius: .25rem;
             transition: transform 0.3s ease;
         }
 
@@ -164,21 +216,21 @@
         }
 
         .feature-card {
-            background: rgba(255, 255, 255, 0.7);
+            background: var(--mask-deep);
             padding: 2rem;
-            border-radius: 15px;
-            border-left: 4px solid #667eea;
+            border-radius: .25rem;
+            border-left: 4px solid var(--pad);
             transition: all 0.3s ease;
         }
 
         .feature-card:hover {
-            background: rgba(255, 255, 255, 0.9);
+            background: var(--mask-deep);
             transform: translateX(10px);
         }
 
         .feature-title {
             font-size: 1.3rem;
-            color: #667eea;
+            color: var(--silk);
             margin-bottom: 0.5rem;
             font-weight: 600;
         }
@@ -186,26 +238,26 @@
         .cta-section {
             text-align: center;
             padding: 3rem;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 20px;
+            background: color-mix(in oklab, var(--trace) 22%, transparent);
+            border-radius: .25rem;
             margin-top: 3rem;
         }
 
         .cta-button {
             display: inline-block;
             padding: 15px 30px;
-            background: linear-gradient(45deg, #667eea, #764ba2);
-            color: white;
+            background: var(--pad);
+            color: var(--on-pad);
             text-decoration: none;
-            border-radius: 30px;
+            border-radius: .25rem;
             font-weight: 600;
             transition: all 0.3s ease;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            box-shadow: none;
         }
 
         .cta-button:hover {
             transform: translateY(-3px);
-            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            box-shadow: none;
         }
 
         @keyframes fadeInUp {
@@ -236,9 +288,12 @@
         .hidden {
             display: none;
         }
-    </style>
+    
+</style>
 </head>
 <body>
+<div class="board-bar"><div><a class="board-name" href="https://montassartayachi.me/">Montassar Tayachi</a></div></div>
+
     <div class="language-toggle">
         <button class="lang-btn active" onclick="switchLanguage('fr')">FR</button>
         <button class="lang-btn" onclick="switchLanguage('en')">EN</button>
@@ -305,7 +360,7 @@
             </div>
 
             <div class="cta-section">
-                <h2 style="color: white; margin-bottom: 1rem;">Découvrir Plus de Projets</h2>
+                <h2 style="color: var(--silk); margin-bottom: 1rem">Découvrir Plus de Projets</h2>
                 <a href="#" class="cta-button">Voir le Portfolio Complet</a>
             </div>
         </div>
@@ -370,7 +425,7 @@
             </div>
 
             <div class="cta-section">
-                <h2 style="color: white; margin-bottom: 1rem;">Discover More Projects</h2>
+                <h2 style="color: var(--silk); margin-bottom: 1rem">Discover More Projects</h2>
                 <a href="#" class="cta-button">View Complete Portfolio</a>
             </div>
         </div>
@@ -407,5 +462,6 @@
             }, 100);
         });
     </script>
+<div class="board-foot" role="contentinfo"><div><span>Montassar Tayachi</span><span><a href="https://montassartayachi.me/#projects">Tous les projets</a><a href="https://github.com/MontassarTayachi/E-learning-The-Bridge-User-Interface">Code source</a></span></div></div>
 </body>
 </html>
